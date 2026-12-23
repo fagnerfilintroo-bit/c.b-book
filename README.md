@@ -55,3 +55,9 @@ Para editar o código, use o Visual Studio Code (gratuito): abra a pasta `cbbook
 - Questões e textos precisam ser seus ou licenciados. Traduções de clássicos têm direitos próprios.
 - Capas de livros: use uma fonte autorizada (por exemplo, a API do Google Books ou da Open Library), não imagens copiadas.
 - Como o app guarda diários e textos pessoais, tenha política de privacidade (LGPD) antes de lançar.
+
+
+## Correção (dez/2026)
+
+- **Sair da conta não apaga mais os dados**: o logout só encerra a sessão e preserva livros, páginas, capítulos e progresso neste aparelho. Para apagar tudo, use o botão "Excluir meus dados deste aparelho" (pede confirmação).
+- **HTML escapado** nos dados digitados pelo usuário (nome, livros, amigos e capítulos), para aparecerem sempre como texto.

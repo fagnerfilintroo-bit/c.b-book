@@ -104,9 +104,11 @@ function login(){
   let p = document.getElementById('lg-pass').value;
   if(!m || !p){ toast('Preencha e-mail e senha'); return; }
   state.logged = true;
+  if(state.email !== m || !state.name){
+    state.name = m.split('@')[0];
+    state.name = state.name.charAt(0).toUpperCase() + state.name.slice(1);
+  }
   state.email = m;
-  state.name = m.split('@')[0];
-  state.name = state.name.charAt(0).toUpperCase() + state.name.slice(1);
   save();
   initApp();
   go('s-app');
@@ -150,8 +152,20 @@ function enterApp(){
 }
 
 function logout(){
+  /* Sair só encerra a sessão: livros, páginas, capítulos e progresso
+     continuam salvos neste aparelho para o próximo login. */
+  state.logged = false;
+  save();
+  go('s-login');
+}
+
+function deleteMyData(){
+  if(!confirm('Excluir TODOS os seus dados deste aparelho? Livros, páginas, capítulos, erros e progresso serão apagados e não poderão ser recuperados.')) return;
+  if(!confirm('Tem certeza? Esta ação não pode ser desfeita.')) return;
   localStorage.removeItem(KEY);
+  localStorage.removeItem('cbbook_capas_v1');
   state = fresh();
+  toast('Dados excluídos deste aparelho');
   go('s-login');
 }
 
@@ -266,13 +280,13 @@ function renderBooks(){
     return `
       <div class="card" style="margin:0 0 10px 0;position:relative;overflow:hidden">
         <div style="display:flex;gap:14px;align-items:center">
-          <div class="bk" style="position:relative;${b.cover ? 'background-image:url('+b.cover+');background-size:cover;' : ''}">
-            ${b.cover ? '' : b.title.charAt(0)}
+          <div class="bk" style="position:relative;${b.cover ? 'background-image:url(&quot;'+esc(b.cover)+'&quot;);background-size:cover;' : ''}">
+            ${b.cover ? '' : esc(b.title.charAt(0))}
             ${isFinished ? '<div style="position:absolute;bottom:0;left:0;right:0;background:rgba(234,179,8,0.9);color:#060e1e;font-size:9px;font-weight:800;text-align:center;padding:1px 0;letter-spacing:0.05em">LIDO</div>' : ''}
           </div>
           <div style="flex:1;min-width:0">
-            <div class="t" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${b.title}</div>
-            <div class="mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${b.author}</div>
+            <div class="t" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(b.title)}</div>
+            <div class="mut" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(b.author)}</div>
             <div class="mut" style="margin-top:4px">Progresso: ${b.pages} / ${b.total} pág (${pct}%)</div>
           </div>
           <button class="ib" onclick="openBookModal(${b.id})" title="Editar"><i class="ti ti-pencil"></i></button>
@@ -357,8 +371,8 @@ function renderFriends(){
   list.innerHTML = sorted.map((f, idx) => `
     <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border-color)">
       <div>
-        <div style="font-weight:700;font-size:14px;color:var(--text-main)">${idx === 0 ? '👑 ' : idx === 1 ? '🥈 ' : '⚓ '} ${f.name}</div>
-        <div class="mut" style="font-size:11px">${f.level}</div>
+        <div style="font-weight:700;font-size:14px;color:var(--text-main)">${idx === 0 ? '👑 ' : idx === 1 ? '🥈 ' : '⚓ '} ${esc(f.name)}</div>
+        <div class="mut" style="font-size:11px">${esc(f.level)}</div>
       </div>
       <div style="text-align:right">
         <span class="sf" style="color:var(--blue-primary);font-size:16px">${f.pages}</span>
@@ -375,7 +389,7 @@ function populateBookSelect(){
     sel.innerHTML = `<option value="">Nenhum livro cadastrado</option>`;
     return;
   }
-  sel.innerHTML = state.books.map(b => `<option value="${b.id}">${b.title} (${b.pages}/${b.total} pág)</option>`).join('');
+  sel.innerHTML = state.books.map(b => `<option value="${b.id}">${esc(b.title)} (${b.pages}/${b.total} pág)</option>`).join('');
 }
 
 let activeNoteBookId = null;
@@ -486,7 +500,7 @@ function updateUI(){
     if(homeShipSubtitle) homeShipSubtitle.textContent = 'Ouro e Carvalho Maciço • Nível Máximo';
     if(rankTag) rankTag.textContent = 'ALMIRANTE DA FROTA';
     if(badgeIcon) badgeIcon.textContent = '🎖️🎖️🎖️⭐';
-    if(nameEl) nameEl.innerHTML = `${userName} <span style="font-size:15px;color:#f59e0b">⚓ Mestre</span>`;
+    if(nameEl) nameEl.innerHTML = `${esc(userName)} <span style="font-size:15px;color:#f59e0b">⚓ Mestre</span>`;
     if(prestigeContainer) prestigeContainer.style.display = 'block';
   } else {
     if(prestigeContainer) prestigeContainer.style.display = 'none';
@@ -500,7 +514,7 @@ function updateUI(){
       if(homeShipSubtitle) homeShipSubtitle.textContent = 'Carvalho escuro e canhões • Nível 4';
       if(rankTag) rankTag.textContent = 'CAPITÃO DO MAR';
       if(badgeIcon) badgeIcon.textContent = '🎖️🎖️';
-      if(nameEl) nameEl.innerHTML = `${userName} <span style="font-size:15px">⚓</span>`;
+      if(nameEl) nameEl.innerHTML = `${esc(userName)} <span style="font-size:15px">⚓</span>`;
     } else if(piecesEarned >= 6){
       if(badge) badge.textContent = 'Nível 3';
       if(icon3d) icon3d.textContent = '⛵🪵🧭';
@@ -511,7 +525,7 @@ function updateUI(){
       if(homeShipSubtitle) homeShipSubtitle.textContent = 'Madeira tratada e velas duplas • Nível 3';
       if(rankTag) rankTag.textContent = 'TENENTE DO MAR';
       if(badgeIcon) badgeIcon.textContent = '🎖️';
-      if(nameEl) nameEl.innerHTML = `${userName} <span style="font-size:15px">⚓</span>`;
+      if(nameEl) nameEl.innerHTML = `${esc(userName)} <span style="font-size:15px">⚓</span>`;
     } else if(piecesEarned >= 3){
       if(badge) badge.textContent = 'Nível 2';
       if(icon3d) icon3d.textContent = '🛶🪵';
@@ -522,7 +536,7 @@ function updateUI(){
       if(homeShipSubtitle) homeShipSubtitle.textContent = 'Troncos envernizados • Nível 2';
       if(rankTag) rankTag.textContent = 'MARINHEIRO';
       if(badgeIcon) badgeIcon.textContent = '🏅';
-      if(nameEl) nameEl.innerHTML = `${userName}`;
+      if(nameEl) nameEl.innerHTML = `${esc(userName)}`;
     } else {
       if(badge) badge.textContent = 'Nível 1';
       if(icon3d) icon3d.textContent = '⛵🪵';
@@ -533,7 +547,7 @@ function updateUI(){
       if(homeShipSubtitle) homeShipSubtitle.textContent = 'Estrutura robusta de partida • Nível 1';
       if(rankTag) rankTag.textContent = 'RECRUTA';
       if(badgeIcon) badgeIcon.textContent = '🎖️';
-      if(nameEl) nameEl.innerHTML = `${userName}`;
+      if(nameEl) nameEl.innerHTML = `${esc(userName)}`;
     }
   }
 
