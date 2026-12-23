@@ -81,3 +81,11 @@ catálogo, Como funciona em 5 etapas e Serviços editoriais); a área do
 leitor (continuar lendo, meta, progresso e semana) fica abaixo, discreta.
 Navegação: Editora, Catálogo, Concursos, Estúdio e ⛵ Travessia — a
 gamificação da caravela vive só na Travessia. Dados e fluxos preservados.
+
+## Organização — Editora limpa (23/12/2026)
+
+A primeira tela (Editora) ficou só com conteúdo da editora: marca, hero,
+Universo Aster, Lançamentos, Como funciona, Serviços editoriais e
+"Publique com a C.B Book". Continuar lendo, meta, progresso, cronômetro e
+sua semana foram para a aba **Leitura**. Navegação: Editora, Leitura,
+Concursos, Estúdio e ⛵ Travessia.

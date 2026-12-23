@@ -125,7 +125,7 @@
     <p class="ed-sub">Revisão, capa, diagramação, ISBN e lançamento — acompanhe cada etapa da sua publicação no portal do autor, feita pela equipe C.B Book.</p>
     <div class="ed-cta">
       <button class="pb" onclick="tab('est')">Publique seu livro</button>
-      <button class="ob" onclick="tab('leitura')">Ver catálogo</button>
+      <button class="ob" onclick="document.getElementById('ed-shelf').scrollIntoView({behavior:'smooth'})">Ver catálogo</button>
     </div>
   </div>
 
@@ -155,6 +155,21 @@
     <div>🚀 Lançamento e divulgação</div>
   </div>
 
+  <div class="ed-sec">Publique com a C.B Book</div>
+  <div class="card">
+    <div class="t">Tem um original pronto?</div>
+    <div class="mut" style="margin-top:4px">Envie seu livro para a C.B Book Editora e acompanhe cada etapa da publicação feita pela nossa equipe.</div>
+    <button class="pb" style="margin-top:12px" onclick="tab('est')">Começar pelo Estúdio</button>
+  </div>
+
+</div>
+
+<!-- ABA LEITURA -->
+<div class="v" id="v-leitura" style="padding-bottom:120px">
+<div style="padding:20px 20px 10px;display:flex;justify-content:space-between;align-items:center">
+<div class="wm">Leitura</div>
+<button class="btn-launch" onclick="openBookModal()"><i class="ti ti-plus"></i> Novo Livro</button>
+</div>
   <div class="ed-sec">Área do leitor</div>
   <div class="ed-sec">Continuar lendo</div>
   <div class="card ed-hero" style="display:flex;gap:14px;align-items:center">
@@ -235,14 +250,7 @@
     <div id="weekly-streak-tracker"></div>
   </div>
 
-</div>
-
-<!-- ABA LEITURA -->
-<div class="v" id="v-leitura" style="padding-bottom:120px">
-<div style="padding:20px 20px 10px;display:flex;justify-content:space-between;align-items:center">
-<div class="wm">Leitura</div>
-<button class="btn-launch" onclick="openBookModal()"><i class="ti ti-plus"></i> Novo Livro</button>
-</div>
+<div class="ed-sec">Sua biblioteca</div>
 <div class="list" id="books-list" style="margin-top:10px"></div>
 </div>
 
@@ -322,7 +330,7 @@
 <!-- NAVBAR (Escondida por padrão na tela de login) -->
 <div class="nav" id="main-nav" style="display:none">
 <button id="n-hoje" class="on" onclick="tab('hoje')"><i class="ti ti-building-bank"></i>Editora</button>
-<button id="n-leitura" onclick="tab('leitura')"><i class="ti ti-books"></i>Catálogo</button>
+<button id="n-leitura" onclick="tab('leitura')"><i class="ti ti-books"></i>Leitura</button>
 <button id="n-conc" onclick="tab('conc')"><i class="ti ti-school"></i>Concursos</button>
 <button id="n-est" onclick="tab('est')"><i class="ti ti-pencil"></i>Estúdio</button>
 <button id="n-prog" onclick="tab('prog')"><i class="ti ti-sailboat"></i>Travessia</button>

@@ -1803,13 +1803,13 @@ function timerReset(){
 function ensureTimerCard(){
   var card = document.getElementById('cb-timer-card');
   if(card) return card;
-  var home = document.getElementById('v-hoje');
+  var home = document.getElementById('v-leitura');
   if(!home) return null;
   card = document.createElement('div');
   card.className = 'card';
   card.id = 'cb-timer-card';
   var anchor = document.getElementById('cb-painel') || home.querySelector('.card');   // o painel de progresso
-  if(anchor && anchor.nextElementSibling) home.insertBefore(card, anchor.nextElementSibling);
+  if(anchor && anchor.parentNode === home && anchor.nextElementSibling) home.insertBefore(card, anchor.nextElementSibling);
   else home.appendChild(card);
   return card;
 }
