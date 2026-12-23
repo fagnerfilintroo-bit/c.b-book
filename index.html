@@ -116,9 +116,46 @@
 
   <!-- TOPO DA EDITORA -->
   <div class="ed-top">
-    <div class="ed-logo">C.B<span>-BOOK</span> <small>EDITORA</small></div>
+    <div class="ed-logo">C.B BOOK<small>EDITORA</small></div>
     <div class="ed-avatar" id="ed-avatar">F</div>
   </div>
+  <div class="ed-hero-main">
+    <div class="ed-kicker">Editora independente</div>
+    <h1 class="ed-title">Seu livro, publicado com cuidado de editora.</h1>
+    <p class="ed-sub">Revisão, capa, diagramação, ISBN e lançamento — acompanhe cada etapa da sua publicação no portal do autor, feita pela equipe C.B Book.</p>
+    <div class="ed-cta">
+      <button class="pb" onclick="tab('est')">Publique seu livro</button>
+      <button class="ob" onclick="tab('leitura')">Ver catálogo</button>
+    </div>
+  </div>
+
+  <div class="ed-soon">
+    <div class="ed-kicker">Em breve</div>
+    <div class="ed-soon-title">Universo Aster</div>
+    <div class="mut">A primeira obra da C.B Book Editora — HQ/livro de aventura em um universo compartilhado, ainda em criação.</div>
+  </div>
+
+  <div class="ed-sec">Lançamentos do catálogo</div>
+  <div class="ed-shelf" id="ed-shelf"></div>
+
+
+  <div class="ed-sec">Como funciona</div>
+  <div class="ed-steps">
+    <div class="ed-step"><b>1</b>Envie o original</div>
+    <div class="ed-step"><b>2</b>Revisão</div>
+    <div class="ed-step"><b>3</b>Capa e projeto</div>
+    <div class="ed-step"><b>4</b>ISBN</div>
+    <div class="ed-step"><b>5</b>Lançamento</div>
+  </div>
+  <div class="ed-sec">Serviços editoriais</div>
+  <div class="ed-serv">
+    <div>✍️ Revisão e copidesque</div>
+    <div>🎨 Capa e diagramação</div>
+    <div>🔖 ISBN e ficha catalográfica</div>
+    <div>🚀 Lançamento e divulgação</div>
+  </div>
+
+  <div class="ed-sec">Área do leitor</div>
   <div class="ed-sec">Continuar lendo</div>
   <div class="card ed-hero" style="display:flex;gap:14px;align-items:center">
     <div class="bk"><span id="ac-cover">D</span></div>
@@ -191,16 +228,6 @@
       <div class="t" style="margin-top:2px;font-size:15px">Constância de Leitura</div>
       <div class="mut" style="margin-top:4px;font-size:12px" id="donut-desc">0 de 30 páginas da meta alcançadas.</div>
     </div>
-  </div>
-
-  <div class="ed-sec">Catálogo da editora</div>
-  <div class="ed-shelf" id="ed-shelf"></div>
-
-  <div class="ed-publish">
-    <div class="tag" style="color:var(--gold)">PARA AUTORES</div>
-    <div class="t" style="font-size:17px;margin-top:4px">Publique com a C.B Book</div>
-    <div class="mut" style="margin-top:4px">Tem um livro em andamento? Comece pelo Estúdio: escreva seus capítulos aqui e prepare sua obra para publicar com a nossa equipe.</div>
-    <button class="pb" style="margin-top:12px" onclick="tab('est')">Começar no Estúdio</button>
   </div>
 
   <div class="ed-sec">Sua semana</div>
@@ -294,8 +321,8 @@
 
 <!-- NAVBAR (Escondida por padrão na tela de login) -->
 <div class="nav" id="main-nav" style="display:none">
-<button id="n-hoje" class="on" onclick="tab('hoje')"><i class="ti ti-home"></i>Início</button>
-<button id="n-leitura" onclick="tab('leitura')"><i class="ti ti-book"></i>Leitura</button>
+<button id="n-hoje" class="on" onclick="tab('hoje')"><i class="ti ti-building-bank"></i>Editora</button>
+<button id="n-leitura" onclick="tab('leitura')"><i class="ti ti-books"></i>Catálogo</button>
 <button id="n-conc" onclick="tab('conc')"><i class="ti ti-school"></i>Concursos</button>
 <button id="n-est" onclick="tab('est')"><i class="ti ti-pencil"></i>Estúdio</button>
 <button id="n-prog" onclick="tab('prog')"><i class="ti ti-sailboat"></i>Travessia</button>

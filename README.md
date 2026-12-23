@@ -72,3 +72,12 @@ gamificação da caravela (embarcação, evolução, Disputa da Frota e diário 
 ficou concentrada na aba **Travessia**; Leitura, Concursos e Estúdio ficaram com
 cara de ferramenta, sem elementos de jogo. Banco de horas e simulado do mês foram
 para a aba Concursos. Nenhum dado ou funcionalidade foi removido.
+
+## Atualização — C.B Book Editora (23/12/2026)
+
+Segunda reforma visual: tema escuro com estrutura profissional de editora.
+A tela inicial é a vitrine da editora (hero institucional, Lançamentos do
+catálogo, Como funciona em 5 etapas e Serviços editoriais); a área do
+leitor (continuar lendo, meta, progresso e semana) fica abaixo, discreta.
+Navegação: Editora, Catálogo, Concursos, Estúdio e ⛵ Travessia — a
+gamificação da caravela vive só na Travessia. Dados e fluxos preservados.
