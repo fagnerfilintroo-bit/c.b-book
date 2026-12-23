@@ -22,7 +22,7 @@ window.addEventListener('unhandledrejection', function(e){ cbShowError(String(e.
   st.id = 'cb-fullscreen-css';
   st.textContent = [
     '@media (max-width:700px){',
-    '  html,body{margin:0;height:100%;overflow:hidden;background:#060e1e}',
+    '  html,body{margin:0;height:100%;overflow:hidden;background:#0e0f13}',
     '  #app,.ph{width:100% !important;max-width:none !important;height:100vh !important;height:100dvh !important;min-height:0 !important;margin:0 !important;border-radius:0 !important;border:none !important;box-shadow:none !important}',
     '  .sc{height:100% !important}',
     '  .views{height:100% !important;overflow-y:auto !important;overflow-x:hidden !important;-webkit-overflow-scrolling:touch}',
@@ -498,9 +498,8 @@ function updateUI(){
     if(homeShipArt) homeShipArt.textContent = '🏴‍☠️✨⛵';
     if(homeShipTitleTop) homeShipTitleTop.textContent = 'Nau Capitânia Lendária';
     if(homeShipSubtitle) homeShipSubtitle.textContent = 'Ouro e Carvalho Maciço • Nível Máximo';
-    if(rankTag) rankTag.textContent = 'ALMIRANTE DA FROTA';
     if(badgeIcon) badgeIcon.textContent = '🎖️🎖️🎖️⭐';
-    if(nameEl) nameEl.innerHTML = `${esc(userName)} <span style="font-size:15px;color:#f59e0b">⚓ Mestre</span>`;
+    if(nameEl) nameEl.innerHTML = `${esc(userName)}`;
     if(prestigeContainer) prestigeContainer.style.display = 'block';
   } else {
     if(prestigeContainer) prestigeContainer.style.display = 'none';
@@ -512,9 +511,8 @@ function updateUI(){
       if(homeShipArt) homeShipArt.textContent = '🚢🟫⚓';
       if(homeShipTitleTop) homeShipTitleTop.textContent = 'Caravela Avançada';
       if(homeShipSubtitle) homeShipSubtitle.textContent = 'Carvalho escuro e canhões • Nível 4';
-      if(rankTag) rankTag.textContent = 'CAPITÃO DO MAR';
       if(badgeIcon) badgeIcon.textContent = '🎖️🎖️';
-      if(nameEl) nameEl.innerHTML = `${esc(userName)} <span style="font-size:15px">⚓</span>`;
+      if(nameEl) nameEl.innerHTML = `${esc(userName)}`;
     } else if(piecesEarned >= 6){
       if(badge) badge.textContent = 'Nível 3';
       if(icon3d) icon3d.textContent = '⛵🪵🧭';
@@ -523,9 +521,8 @@ function updateUI(){
       if(homeShipArt) homeShipArt.textContent = '⛵🪵🧭';
       if(homeShipTitleTop) homeShipTitleTop.textContent = 'Caravela de Exploração';
       if(homeShipSubtitle) homeShipSubtitle.textContent = 'Madeira tratada e velas duplas • Nível 3';
-      if(rankTag) rankTag.textContent = 'TENENTE DO MAR';
       if(badgeIcon) badgeIcon.textContent = '🎖️';
-      if(nameEl) nameEl.innerHTML = `${esc(userName)} <span style="font-size:15px">⚓</span>`;
+      if(nameEl) nameEl.innerHTML = `${esc(userName)}`;
     } else if(piecesEarned >= 3){
       if(badge) badge.textContent = 'Nível 2';
       if(icon3d) icon3d.textContent = '🛶🪵';
@@ -534,7 +531,6 @@ function updateUI(){
       if(homeShipArt) homeShipArt.textContent = '🛶🪵';
       if(homeShipTitleTop) homeShipTitleTop.textContent = 'Barco de Pesca';
       if(homeShipSubtitle) homeShipSubtitle.textContent = 'Troncos envernizados • Nível 2';
-      if(rankTag) rankTag.textContent = 'MARINHEIRO';
       if(badgeIcon) badgeIcon.textContent = '🏅';
       if(nameEl) nameEl.innerHTML = `${esc(userName)}`;
     } else {
@@ -545,7 +541,6 @@ function updateUI(){
       if(homeShipArt) homeShipArt.textContent = '⛵🪵';
       if(homeShipTitleTop) homeShipTitleTop.textContent = 'Embarcação de Madeira';
       if(homeShipSubtitle) homeShipSubtitle.textContent = 'Estrutura robusta de partida • Nível 1';
-      if(rankTag) rankTag.textContent = 'RECRUTA';
       if(badgeIcon) badgeIcon.textContent = '🎖️';
       if(nameEl) nameEl.innerHTML = `${esc(userName)}`;
     }
@@ -1091,7 +1086,6 @@ function applyTier(evo){
     setTxt('ship-level-desc', t.desc);
     setTxt('home-ship-title-top', t.top);
     setTxt('home-ship-subtitle', t.sub);
-    setTxt('hi-rank-tag', t.rank);
     setTxt('hi-badge-icon', t.icon);
     setTxt('ship-ocean-title', t.ocean);
     setTxt('ship-pieces-txt', 'Rota até o Nautilus: ' + Math.min(evo, NAUT_READ) + ' / ' + NAUT_READ + ' págs lidas');
@@ -1814,7 +1808,7 @@ function ensureTimerCard(){
   card = document.createElement('div');
   card.className = 'card';
   card.id = 'cb-timer-card';
-  var anchor = home.querySelector('.card');   // o painel de progresso
+  var anchor = document.getElementById('cb-painel') || home.querySelector('.card');   // o painel de progresso
   if(anchor && anchor.nextElementSibling) home.insertBefore(card, anchor.nextElementSibling);
   else home.appendChild(card);
   return card;
@@ -1872,3 +1866,33 @@ updateUI = function(){
 };
 
 if(state && state.logged) { try{ updateUI(); }catch(e){} }
+
+
+/* ================= C.B BOOK EDITORA: vitrine + catálogo =================
+   A gamificação da caravela vive só na aba Travessia (v-prog).
+   Aqui: prateleira do catálogo, avatar e meta discreta na tela inicial. */
+var ED_HUES = ['#173a5e','#14532d','#5b21b6','#7a2e1d','#0f4c5c','#6d28d9','#854d0e','#1e3a5f'];
+function renderEditora(){
+  var av = document.getElementById('ed-avatar');
+  if(av) av.textContent = ((state.name || 'F').trim().charAt(0) || 'F').toUpperCase();
+  var meta = document.getElementById('ed-hero-meta');
+  if(meta){
+    var today = (state.daily && state.daily[dayKey(new Date())]) || 0;
+    var streak = (typeof calcStreak === 'function') ? calcStreak() : (state.streak || 0);
+    meta.textContent = 'Meta de hoje: ' + today + '/' + DAILY_GOAL + ' páginas' + (streak ? ' · 🔥 ' + streak + (streak === 1 ? ' dia' : ' dias') : '');
+  }
+  var shelf = document.getElementById('ed-shelf');
+  if(shelf && typeof CATALOGO !== 'undefined' && Array.isArray(CATALOGO)){
+    shelf.innerHTML = CATALOGO.slice(0, 8).map(function(i, idx){
+      var tag = (i.tags && i.tags[0]) ? i.tags[0] : 'Catálogo';
+      return '<button class="ed-poster" style="background:linear-gradient(165deg,' + ED_HUES[idx % ED_HUES.length] + ',#0e0f13)" onclick="tab(\'leitura\');if(typeof bibView===\'function\')bibView(\'bib\')">' +
+        '<span class="ed-tag">' + esc(tag) + '</span><b>' + esc(i.t) + '</b><small>' + esc(i.a || 'C.B Book Editora') + '</small></button>';
+    }).join('');
+  }
+}
+var _editoraBase = updateUI;
+updateUI = function(){
+  _editoraBase();
+  try{ renderEditora(); }catch(err){ cbShowError('editora: ' + err.message); }
+};
+if(state && state.logged){ try{ renderEditora(); }catch(e){} }

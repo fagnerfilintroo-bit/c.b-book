@@ -284,17 +284,17 @@ logPages = function(){
 };
 
 /* =====================================================================
-   PAINEL "BANCO DE HORAS" (aba Desenvolvimento)
+   PAINEL "BANCO DE HORAS" (aba Concursos)
    ===================================================================== */
 function hrCard(){
   var c = document.getElementById('cb-horas-card');
   if(c) return c;
-  var prog = document.getElementById('v-prog');
+  var prog = document.getElementById('v-conc');
   if(!prog) return null;
   c = document.createElement('div');
   c.className = 'card';
   c.id = 'cb-horas-card';
-  var first = prog.querySelector('.card');           // o card da nau
+  var first = prog.querySelector('.card');           // o card do quiz
   if(first && first.nextElementSibling) prog.insertBefore(c, first.nextElementSibling);
   else prog.appendChild(c);
   return c;
@@ -438,7 +438,7 @@ function hrSimPool(books){
 function hrSimCard(){
   var c = document.getElementById('cb-sim-card');
   if(c) return c;
-  var prog = document.getElementById('v-prog');
+  var prog = document.getElementById('v-conc');
   var anchor = document.getElementById('cb-horas-card');
   if(!prog || !anchor) return null;
   c = document.createElement('div');

@@ -61,3 +61,14 @@ Para editar o código, use o Visual Studio Code (gratuito): abra a pasta `cbbook
 
 - **Sair da conta não apaga mais os dados**: o logout só encerra a sessão e preserva livros, páginas, capítulos e progresso neste aparelho. Para apagar tudo, use o botão "Excluir meus dados deste aparelho" (pede confirmação).
 - **HTML escapado** nos dados digitados pelo usuário (nome, livros, amigos e capítulos), para aparecerem sempre como texto.
+
+## Reforma visual — C.B Book Editora (dez/2026)
+
+O c.b-book é a **C.B Book Editora**, editora independente de livros: o app é o painel
+para publicar livros e atrair autores (planos, pagamentos e portal do autor vêm depois).
+A tela inicial virou vitrine da editora (continuar lendo, catálogo, "Publique com a
+C.B Book" e a semana em linha do tempo), com visual escuro e dourado. Toda a
+gamificação da caravela (embarcação, evolução, Disputa da Frota e diário de bordo)
+ficou concentrada na aba **Travessia**; Leitura, Concursos e Estúdio ficaram com
+cara de ferramenta, sem elementos de jogo. Banco de horas e simulado do mês foram
+para a aba Concursos. Nenhum dado ou funcionalidade foi removido.
